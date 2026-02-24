@@ -1,0 +1,43 @@
+{
+  "name": "dk-safeshell",
+  "version": "1.0.0",
+  "description": "DigitalKredit (DK) SafeShell — Sandboxed shell and AppleScript execution for Claude Desktop",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node server/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "claude-desktop",
+    "dxt",
+    "applescript",
+    "osascript",
+    "sandbox",
+    "security",
+    "macos",
+    "digitalkredit"
+  ],
+  "author": "DigitalKredit",
+  "license": "MIT",
+  "homepage": "https://github.com/digitalkredit/dk-safeshell",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/digitalkredit/dk-safeshell.git"
+  },
+  "bugs": {
+    "url": "https://github.com/digitalkredit/dk-safeshell/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "darwin"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  }
+}

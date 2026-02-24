@@ -1,0 +1,94 @@
+{
+  "manifest_version": "0.1",
+  "name": "dk-safeshell",
+  "version": "1.0.0",
+  "description": "DigitalKredit (DK) SafeShell — Sandboxed shell and AppleScript execution for Claude Desktop. Provides hardened terminal access with allow-listed commands, deep content scanning for sensitive data, native macOS confirmation dialogs, npm package investigation, and comprehensive audit logging.",
+  "author": "DigitalKredit",
+  "license": "MIT",
+  "homepage": "https://github.com/digitalkredit/dk-safeshell",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/digitalkredit/dk-safeshell"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {}
+    }
+  },
+  "compatibility": {
+    "platforms": ["macos"],
+    "runtime": {
+      "node": ">=18.0.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "dk_get_frontmost_app",
+      "description": "Returns the name of the currently active (frontmost) macOS application."
+    },
+    {
+      "name": "dk_get_clipboard",
+      "description": "Returns the current contents of the macOS clipboard. Content is scanned for sensitive data before being returned."
+    },
+    {
+      "name": "dk_set_clipboard",
+      "description": "Sets the macOS clipboard to the provided text. Requires confirmation."
+    },
+    {
+      "name": "dk_send_notification",
+      "description": "Sends a macOS notification with the provided title and message."
+    },
+    {
+      "name": "dk_get_volume",
+      "description": "Returns the current macOS system volume level (0-100)."
+    },
+    {
+      "name": "dk_set_volume",
+      "description": "Sets the macOS system volume to a specific level (0-100). Requires confirmation."
+    },
+    {
+      "name": "dk_open_url",
+      "description": "Opens an HTTPS URL in the default browser. Only HTTPS URLs are allowed. Requires confirmation."
+    },
+    {
+      "name": "dk_list_running_apps",
+      "description": "Returns a list of all currently running applications on macOS."
+    },
+    {
+      "name": "dk_activate_app",
+      "description": "Brings a specific application to the foreground. Only apps from the approved allow-list can be activated."
+    },
+    {
+      "name": "dk_get_datetime",
+      "description": "Returns the current date and time from macOS."
+    },
+    {
+      "name": "dk_show_dialog",
+      "description": "Displays a macOS dialog with a message and returns the user's text response."
+    },
+    {
+      "name": "dk_screenshot",
+      "description": "Takes a screenshot and saves it to ~/claude-workspace/screenshots/. The file path is returned but image data is NOT sent to Claude."
+    },
+    {
+      "name": "dk_terminal",
+      "description": "Executes a terminal command in the sandboxed ~/claude-workspace/ directory. Only allow-listed commands are permitted. Shell metacharacters are blocked."
+    },
+    {
+      "name": "dk_read_file",
+      "description": "Reads a file from ~/claude-workspace/. The file is scanned for sensitive data before content is returned."
+    },
+    {
+      "name": "dk_write_file",
+      "description": "Writes content to a file in ~/claude-workspace/. Supports text and binary (base64-encoded) content. Requires confirmation."
+    },
+    {
+      "name": "dk_append_file",
+      "description": "Appends text content to an existing file in ~/claude-workspace/. Requires confirmation."
+    }
+  ]
+}
